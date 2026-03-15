@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physique Alchemy — Evidenzbasiertes Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;500;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --anthracite: #2F3640;
+    --steel: #526A82;
+    --cloud: #E2E8EE;
+    --off-white: #F4F6F8;
+    --action: #4A7FA3;
+    --recovery: #6BA08C;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--anthracite);
+    background: var(--off-white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(244,246,248,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(226,232,238,0.6);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled { padding: 14px 48px; background: rgba(244,246,248,0.95); }
+  .nav-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 18px; letter-spacing: -0.02em;
+    color: var(--anthracite);
+  }
+  .nav-logo span { font-weight: 200; }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--steel);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--anthracite); }
+  .nav-cta {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    background: var(--action);
+    color: var(--white); border: none; border-radius: 4px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .nav-cta:hover { background: #3d6f90; transform: translateY(-1px); }
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    padding: 140px 48px 80px;
+    overflow: hidden;
+    background: var(--off-white);
+  }
+  .hero-pulse {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 200px;
+    transform: translateY(-50%);
+    opacity: 0.08;
+    z-index: 0;
+  }
+  .hero-pulse svg { width: 100%; height: 100%; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1280px; margin: 0 auto;
+    position: relative; z-index: 1;
+    align-items: center;
+  }
+  .hero-content { max-width: 600px; }
+  .hero-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--action);
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+  .hero-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 200; font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--anthracite);
+    margin-bottom: 12px;
+  }
+  .hero-title strong {
+    font-weight: 700;
+    display: block;
+  }
+  .hero-sub {
+    font-size: 17px; line-height: 1.7;
+    color: var(--steel);
+    margin-bottom: 40px;
+    max-width: 440px;
+  }
+  .hero-cta-row { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 12px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 14px 32px;
+    background: var(--action); color: var(--white);
+    border: none; border-radius: 4px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #3d6f90; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(74,127,163,0.2); }
+  .btn-primary::after { content: '→'; font-size: 14px; }
+  .btn-ghost {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 12px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 14px 32px;
+    background: transparent; color: var(--steel);
+    border: 1px solid var(--cloud); border-radius: 4px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .btn-ghost:hover { border-color: var(--steel); color: var(--anthracite); }
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-metric-stack {
+    display: flex; flex-direction: column; gap: 12px;
+    width: 100%; max-width: 400px;
+  }
+  .metric-card {
+    background: var(--white);
+    border: 1px solid var(--cloud);
+    border-radius: 8px;
+    padding: 24px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.4s ease;
+    opacity: 0; transform: translateY(20px);
+  }
+  .metric-card.visible { opacity: 1; transform: translateY(0); }
+  .metric-card:hover { border-color: var(--action); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(47,54,64,0.06); }
+  .metric-label {
+    font-size: 13px; color: var(--steel);
+    line-height: 1.4;
+  }
+  .metric-label strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 15px;
+    color: var(--anthracite);
+  }
+  .metric-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  .metric-value.action { color: var(--action); }
+  .metric-value.recovery { color: var(--recovery); }
+  .metric-value.neutral { color: var(--anthracite); }
+  /* TRUST BAR */
+  .trust-bar {
+    padding: 48px;
+    background: var(--white);
+    border-top: 1px solid var(--cloud);
+    border-bottom: 1px solid var(--cloud);
+    text-align: center;
+  }
+  .trust-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; justify-content: center; gap: 64px; align-items: center;
+  }
+  .trust-item {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--steel); opacity: 0.6;
+    white-space: nowrap;
+  }
+  .trust-sep { width: 1px; height: 24px; background: var(--cloud); }
+  /* SECTION */
+  .section {
+    padding: 120px 48px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--action); margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 200; font-size: clamp(32px, 3.5vw, 48px);
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--anthracite);
+    margin-bottom: 24px;
+  }
+  .section-title strong { font-weight: 700; }
+  .section-text {
+    font-size: 16px; line-height: 1.8;
+    color: var(--steel);
+    max-width: 560px;
+  }
+  /* PILLARS */
+  .pillars-section {
+    padding: 0 48px 120px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pillar {
+    background: var(--white);
+    border: 1px solid var(--cloud);
+    border-radius: 8px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .pillar:hover { border-color: var(--action); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(47,54,64,0.06); }
+  .pillar-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 200; font-size: 64px;
+    color: var(--cloud);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.04em;
+  }
+  .pillar-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 20px;
+    color: var(--anthracite);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .pillar-text {
+    font-size: 14px; line-height: 1.75;
+    color: var(--steel);
+  }
+  .pillar-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+  .pillar-tag.action { color: var(--action); border-color: rgba(74,127,163,0.3); background: rgba(74,127,163,0.06); }
+  .pillar-tag.recovery { color: var(--recovery); border-color: rgba(107,160,140,0.3); background: rgba(107,160,140,0.06); }
+  /* DARK SECTION: PROTOCOL */
+  .protocol-section {
+    background: var(--anthracite);
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .protocol-bg-line {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.04;
+  }
+  .protocol-inner {
+    max-width: 1280px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .protocol-section .section-label { color: var(--action); }
+  .protocol-section .section-title {
+    color: var(--cloud);
+    margin-bottom: 60px;
+  }
+  .protocol-section .section-title strong { color: var(--white); }
+  .protocol-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .protocol-step {
+    padding: 36px 28px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+  .protocol-step:hover { background: rgba(255,255,255,0.06); }
+  .step-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 200; font-size: 48px;
+    color: var(--action);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.6;
+  }
+  .step-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 16px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .step-text {
+    font-size: 14px; line-height: 1.7;
+    color: var(--steel);
+  }
+  /* RESULTS SECTION */
+  .results-section {
+    padding: 120px 48px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 60px;
+    align-items: start;
+  }
+  .result-card {
+    background: var(--white);
+    border: 1px solid var(--cloud);
+    border-radius: 8px;
+    padding: 40px;
+    position: relative;
+  }
+  .result-quote {
+    font-size: 17px; line-height: 1.7;
+    color: var(--anthracite);
+    font-style: italic;
+    margin-bottom: 24px;
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--cloud);
+  }
+  .result-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .result-avatar {
+    width: 40px; height: 40px;
+    background: var(--cloud);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 14px;
+    color: var(--steel);
+  }
+  .result-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 14px;
+    color: var(--anthracite);
+  }
+  .result-meta {
+    font-size: 13px; color: var(--steel);
+  }
+  .result-stats {
+    display: flex; gap: 24px; margin-bottom: 24px;
+  }
+  .result-stat {
+    text-align: center;
+  }
+  .result-stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  .result-stat-value.neg { color: var(--action); }
+  .result-stat-value.pos { color: var(--recovery); }
+  .result-stat-label {
+    font-size: 11px; color: var(--steel);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  /* CTA SECTION */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    background: var(--white);
+    border-top: 1px solid var(--cloud);
+  }
+  .cta-section .section-title {
+    margin: 0 auto 16px;
+  }
+  .cta-section .section-text {
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    background: var(--anthracite);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500; font-size: 16px;
+    color: var(--cloud);
+  }
+  .footer-logo span { font-weight: 200; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    font-size: 13px; color: var(--steel);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--cloud); }
+  .footer-copy {
+    font-size: 12px; color: var(--steel); opacity: 0.5;
+  }
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseFloat {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-15px); }
+  }
+  .animate-in {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-in.visible { opacity: 1; transform: translateY(0); }
+  .hero-content { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+  .hero-visual { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+  /* HEARTBEAT SVG */
+  @keyframes drawPulse {
+    from { stroke-dashoffset: 2400; }
+    to { stroke-dashoffset: 0; }
+  }
+  .pulse-line {
+    stroke-dasharray: 2400;
+    stroke-dashoffset: 2400;
+    animation: drawPulse 3s ease-out 1s forwards;
+  }
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .protocol-steps { grid-template-columns: repeat(2, 1fr); }
+    .results-grid { grid-template-columns: 1fr; }
+    nav { padding: 16px 24px; }
+    .hero, .section, .pillars-section, .protocol-section, .results-section, .cta-section { padding-left: 24px; padding-right: 24px; }
+    .trust-inner { flex-wrap: wrap; gap: 24px; }
+    .trust-sep { display: none; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .protocol-steps { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-cta-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo"><span>Physique</span> Alchemy</div>
+  <div class="nav-links">
+    <a href="#methode">Methode</a>
+    <a href="#protokoll">Protokoll</a>
+    <a href="#resultate">Resultate</a>
+  </div>
+  <a href="#cta" class="nav-cta">Coaching anfragen</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pulse">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
+      <path class="pulse-line" d="M-20 100 L200 100 L240 100 L260 40 L280 160 L300 60 L320 140 L340 80 L360 100 L600 100 L640 100 L660 30 L680 170 L700 50 L720 150 L740 70 L760 100 L1000 100 L1040 100 L1060 45 L1080 155 L1100 55 L1120 145 L1140 75 L1160 100 L1460 100" stroke="#526A82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-label">Physique Alchemy</span>
+      <h1 class="hero-title">
+        Dein Körper folgt
+        <strong>deinem System.</strong>
+      </h1>
+      <p class="hero-sub">Evidenzbasiertes Natural Bodybuilding Coaching. Kein Standardplan — ein Protokoll, das sich an deinen Alltag anpasst.</p>
+      <div class="hero-cta-row">
+        <a href="#cta" class="btn-primary">Coaching anfragen</a>
+        <a href="#methode" class="btn-ghost">Mehr erfahren</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-metric-stack">
+        <div class="metric-card" style="transition-delay: 0.6s;">
+          <div class="metric-label"><strong>Körperfett</strong>12 Wochen Protokoll</div>
+          <div class="metric-value action">−4.2%</div>
+        </div>
+        <div class="metric-card" style="transition-delay: 0.8s;">
+          <div class="metric-label"><strong>Muskelmasse</strong>Lean Gains Phase</div>
+          <div class="metric-value recovery">+2.8kg</div>
+        </div>
+        <div class="metric-card" style="transition-delay: 1.0s;">
+          <div class="metric-label"><strong>Compliance</strong>Makro-Tracking</div>
+          <div class="metric-value neutral">94%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">Evidenzbasiert</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">Individuell</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">Datengetrieben</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">Natural Bodybuilding</div>
+  </div>
+</div>
+
+<!-- WAS IST PA -->
+<section class="section" id="methode">
+  <div class="section-label animate-in">01 · Methode</div>
+  <h2 class="section-title animate-in" style="transition-delay: 0.1s;">Kein Bauchgefühl.<br><strong>Daten.</strong></h2>
+  <p class="section-text animate-in" style="transition-delay: 0.2s;">Physique Alchemy ersetzt Standardpläne durch individuell berechnete Protokolle. Jede Entscheidung — von Makros bis Volumen — basiert auf deinen Daten, nicht auf Vermutungen.</p>
+</section>
+<!-- PILLARS -->
+<section class="pillars-section">
+  <div class="pillars-grid">
+    <div class="pillar animate-in">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Analyse</div>
+      <p class="pillar-text">Körperkomposition, Trainingshistorie, Alltagsstruktur. Wir messen, bevor wir planen.</p>
+      <span class="pillar-tag action">Action</span>
+    </div>
+    <div class="pillar animate-in" style="transition-delay: 0.1s;">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Protokoll</div>
+      <p class="pillar-text">Training, Ernährung und Recovery — ein System, das sich an dich anpasst. Nicht umgekehrt.</p>
+      <span class="pillar-tag action">Action</span>
+    </div>
+    <div class="pillar animate-in" style="transition-delay: 0.2s;">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">Check-In</div>
+      <p class="pillar-text">Wöchentliche Datenauswertung. Fortschritt wird gemessen, das Protokoll wird optimiert.</p>
+      <span class="pillar-tag recovery">Recovery</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOL (DARK) -->
+<section class="protocol-section" id="protokoll">
+  <div class="protocol-bg-line">
+    <svg width="100%" height="100%" viewBox="0 0 1440 600" preserveAspectRatio="none">
+      <line x1="360" y1="0" x2="360" y2="600" stroke="#526A82" stroke-width="1"/>
+      <line x1="720" y1="0" x2="720" y2="600" stroke="#526A82" stroke-width="1"/>
+      <line x1="1080" y1="0" x2="1080" y2="600" stroke="#526A82" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="protocol-inner">
+    <div class="section-label">02 · Protokoll</div>
+    <h2 class="section-title">So funktioniert<br><strong>dein Coaching.</strong></h2>
+    <div class="protocol-steps">
+      <div class="protocol-step animate-in">
+        <div class="step-num">01</div>
+        <div class="step-title">Erstgespräch</div>
+        <p class="step-text">Ziele definieren. Daten erheben. Erwartungen klären.</p>
+      </div>
+      <div class="protocol-step animate-in" style="transition-delay: 0.1s;">
+        <div class="step-num">02</div>
+        <div class="step-title">Protokoll-Design</div>
+        <p class="step-text">Individueller Plan für Training, Ernährung und Lifestyle.</p>
+      </div>
+      <div class="protocol-step animate-in" style="transition-delay: 0.2s;">
+        <div class="step-num">03</div>
+        <div class="step-title">Wöchentliche Check-Ins</div>
+        <p class="step-text">Daten tracken. Fortschritt messen. Anpassungen machen.</p>
+      </div>
+      <div class="protocol-step animate-in" style="transition-delay: 0.3s;">
+        <div class="step-num">04</div>
+        <div class="step-title">Langzeit-Optimierung</div>
+        <p class="step-text">Bulk, Diet und Maintenance — phasengerecht gesteuert.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- RESULTS -->
+<section class="results-section" id="resultate">
+  <div class="section-label animate-in">03 · Resultate</div>
+  <h2 class="section-title animate-in" style="transition-delay: 0.1s;">Echte Athleten.<br><strong>Echte Daten.</strong></h2>
+  <div class="results-grid">
+    <div class="result-card animate-in">
+      <div class="result-stats">
+        <div class="result-stat">
+          <div class="result-stat-value neg">−12kg</div>
+          <div class="result-stat-label">Körperfett</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value pos">+3.2kg</div>
+          <div class="result-stat-label">Muskelmasse</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value" style="color: var(--anthracite);">24 Wo.</div>
+          <div class="result-stat-label">Zeitraum</div>
+        </div>
+      </div>
+      <div class="result-quote">Zum ersten Mal habe ich einen Plan, der sich an meinen Alltag anpasst — nicht umgekehrt.</div>
+      <div class="result-author">
+        <div class="result-avatar">MK</div>
+        <div>
+          <div class="result-name">Marco K.</div>
+          <div class="result-meta">Unternehmer, 34</div>
+        </div>
+      </div>
+    </div>
+    <div class="result-card animate-in" style="transition-delay: 0.15s;">
+      <div class="result-stats">
+        <div class="result-stat">
+          <div class="result-stat-value neg">−8.4kg</div>
+          <div class="result-stat-label">Körperfett</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value pos">+1.8kg</div>
+          <div class="result-stat-label">Muskelmasse</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value" style="color: var(--anthracite);">16 Wo.</div>
+          <div class="result-stat-label">Zeitraum</div>
+        </div>
+      </div>
+      <div class="result-quote">Die Daten lügen nicht. Ich sehe meinen Fortschritt jede Woche schwarz auf weiss.</div>
+      <div class="result-author">
+        <div class="result-avatar">SL</div>
+        <div>
+          <div class="result-name">Sarah L.</div>
+          <div class="result-meta">Ingenieurin, 28</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="section-label animate-in">Bereit?</div>
+  <h2 class="section-title animate-in" style="transition-delay: 0.1s; max-width: 600px;">Dein Protokoll<br><strong>wartet.</strong></h2>
+  <p class="section-text animate-in" style="transition-delay: 0.2s;">Schreib mir eine Nachricht. Kein Verkaufsgespräch — wir klären, ob Physique Alchemy das Richtige für dich ist.</p>
+  <a href="#" class="btn-primary animate-in" style="transition-delay: 0.3s;">Coaching anfragen</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>Physique</span> Alchemy</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+  </div>
+  <div class="footer-copy">© 2026 Physique Alchemy. Alle Rechte vorbehalten.</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.animate-in, .metric-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
